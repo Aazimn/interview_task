@@ -4,7 +4,6 @@ class CartProvider extends ChangeNotifier {
 
   Map<int, int> _dishQuantities = {};
   
-
   Map<int, int> _pendingQuantities = {};
 
   Map<int, int> get dishQuantities => _dishQuantities;

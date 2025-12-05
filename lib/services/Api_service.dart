@@ -4,7 +4,6 @@ import 'package:interview_task/models/itemss.dart';
 
 class ApiService {
   final String baseUrl = "https://faheemkodi.github.io/mock-menu-api/menu.json"; 
-
   Future<MenuResponse?> fetchMenu() async {
     try {
       final response = await http.get(Uri.parse(baseUrl));
