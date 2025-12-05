@@ -9,7 +9,6 @@ import 'package:interview_task/views/signIn_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize Firebase
   await Firebase.initializeApp();
 
   runApp(const MyApp());

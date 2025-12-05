@@ -57,7 +57,6 @@ class OrderSummaryScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-
                 Container(
                   width: 80,
                   height: 80,

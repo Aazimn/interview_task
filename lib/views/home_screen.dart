@@ -171,7 +171,6 @@ class _HomeScreenState extends State<HomeScreen>
             body: Center(child: CircularProgressIndicator()),
           );
         }
-
         if (menuProvider.menuResponse == null ||
             menuProvider.menuResponse!.categories.isEmpty) {
           return Scaffold(
@@ -180,7 +179,6 @@ class _HomeScreenState extends State<HomeScreen>
             ),
           );
         }
-
         if (_tabController == null &&
             menuProvider.menuResponse!.categories.isNotEmpty) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -194,7 +192,6 @@ class _HomeScreenState extends State<HomeScreen>
             }
           });
         }
-
         return Consumer<CartProvider>(
           builder: (context, cartProvider, _) {
             return Scaffold(
@@ -378,7 +375,6 @@ class DishItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cartProvider = Provider.of<CartProvider>(context);
     final totalQuantity = cartQuantity + pendingQuantity;
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
@@ -490,8 +486,7 @@ class DishItemWidget extends StatelessWidget {
                 ],
               ],
             ),
-          ),
-    
+          ),  
           const SizedBox(width: 12),
           ClipRRect(
             borderRadius: BorderRadius.circular(8),

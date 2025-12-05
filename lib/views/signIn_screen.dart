@@ -45,8 +45,7 @@ class _AuthScreenState extends State<AuthScreen> {
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-           
+          children: [        
             Container(
               height: 200,
               width: 200,
