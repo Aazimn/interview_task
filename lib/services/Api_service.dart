@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:interview_task/models/itemss.dart';
 
 class ApiService {
-  final String baseUrl = "https://faheemkodi.github.io/mock-menu-api/menu.json"; // e.g. https://example.com/api
+  final String baseUrl = "https://faheemkodi.github.io/mock-menu-api/menu.json"; 
 
   Future<MenuResponse?> fetchMenu() async {
     try {

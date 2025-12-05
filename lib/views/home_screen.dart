@@ -24,12 +24,12 @@ class _HomeScreenState extends State<HomeScreen>
     final menuProvider = Provider.of<MenuProvider>(context, listen: false);
     final userProvider = Provider.of<UserProvider>(context, listen: false);
 
-    // Load menu if not already loaded
+  
     if (menuProvider.menuResponse == null) {
       menuProvider.loadMenu();
     }
 
-    // Get current user
+   
     userProvider.getCurrentUser();
   }
 
@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen>
     super.didChangeDependencies();
     final menuProvider = Provider.of<MenuProvider>(context, listen: false);
 
-    // Initialize tab controller when menu is loaded
+  
     if (menuProvider.menuResponse != null &&
         menuProvider.menuResponse!.categories.isNotEmpty &&
         _tabController == null) {
@@ -89,7 +89,6 @@ class _HomeScreenState extends State<HomeScreen>
         return Drawer(
           child: Column(
             children: [
-              // Green header with user info
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.only(
@@ -101,7 +100,6 @@ class _HomeScreenState extends State<HomeScreen>
                 decoration: const BoxDecoration(color: Colors.green),
                 child: Column(
                   children: [
-                    // Profile picture
                     CircleAvatar(
                       radius: 50,
                       backgroundImage: userProvider.userPhotoUrl != null
@@ -117,7 +115,6 @@ class _HomeScreenState extends State<HomeScreen>
                           : null,
                     ),
                     const SizedBox(height: 16),
-                    // User name
                     Text(
                       userProvider.userName ?? "User",
                       style: const TextStyle(
@@ -127,7 +124,6 @@ class _HomeScreenState extends State<HomeScreen>
                       ),
                     ),
                     const SizedBox(height: 8),
-                    // User ID
                     Text(
                       "ID : ${userProvider.userId ?? "N/A"}",
                       style: const TextStyle(
@@ -138,7 +134,6 @@ class _HomeScreenState extends State<HomeScreen>
                   ],
                 ),
               ),
-              // Menu items
               Expanded(
                 child: ListView(
                   padding: EdgeInsets.zero,
@@ -186,7 +181,6 @@ class _HomeScreenState extends State<HomeScreen>
           );
         }
 
-        // Initialize tab controller if needed
         if (_tabController == null &&
             menuProvider.menuResponse!.categories.isNotEmpty) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -390,7 +384,6 @@ class DishItemWidget extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Veg/Non-veg indicator
           Container(
             width: 12,
             height: 12,
@@ -400,12 +393,10 @@ class DishItemWidget extends StatelessWidget {
               shape: BoxShape.circle,
             ),
           ),
-          // Dish details
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Dish name
                 Text(
                   dish.name,
                   style: const TextStyle(
@@ -414,7 +405,6 @@ class DishItemWidget extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                // Price
                 Text(
                   "${dish.currency} ${dish.price}",
                   style: const TextStyle(
@@ -423,19 +413,16 @@ class DishItemWidget extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                // Calories
                 Text(
                   "${dish.calories} calories",
                   style: const TextStyle(fontSize: 12, color: Colors.grey),
                 ),
                 const SizedBox(height: 4),
-                // Description
                 Text(
                   dish.description,
                   style: const TextStyle(fontSize: 13, color: Colors.grey),
                 ),
                 const SizedBox(height: 8),
-                // Quantity selector
                 Container(
                   decoration: BoxDecoration(
                     color: Colors.green,
@@ -494,7 +481,6 @@ class DishItemWidget extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Customizations Available
                 if (dish.customizationsAvailable) ...[
                   const SizedBox(height: 4),
                   const Text(
@@ -505,7 +491,7 @@ class DishItemWidget extends StatelessWidget {
               ],
             ),
           ),
-          // Dish image
+    
           const SizedBox(width: 12),
           ClipRRect(
             borderRadius: BorderRadius.circular(8),

@@ -15,7 +15,7 @@ class _AuthScreenState extends State<AuthScreen> {
 
   GoogleSignInAccount? _user;
 
-  // Google Sign-In
+
   Future<void> login() async {
     try {
       GoogleSignInAccount? account = await _googleSignIn.signIn();
@@ -38,57 +38,6 @@ class _AuthScreenState extends State<AuthScreen> {
     });
   }
 
-  // Phone Login
-  // Future<void> phoneLogin() async {
-  //   TextEditingController phoneController = TextEditingController();
-  //   showDialog(
-  //     context: context,
-  //     builder: (dialogContext) {
-  //       return AlertDialog(
-  //         title: const Text("Enter Phone Number"),
-  //         content: TextField(
-  //           controller: phoneController,
-  //           keyboardType: TextInputType.phone,
-  //           decoration: const InputDecoration(hintText: "+91xxxxxxxxxx"),
-  //         ),
-  //         actions: [
-  //           TextButton(
-  //             onPressed: () async {
-  //               Navigator.pop(dialogContext);
-  //               String phone = phoneController.text.trim();
-  //               /// FIX 1: Apply E.164 format automatically
-  //               if (!phone.startsWith("+91")) {
-  //                 phone = "+91$phone";
-  //               }
-  //               print("📞 Sending OTP to: $phone");
-  //               _phoneAuthService.sendOtp(
-  //                 phoneNumber: phone,
-  //                 onCodeSent: (verificationId) {
-  //                   Navigator.push(
-  //                     context,
-  //                     MaterialPageRoute(
-  //                       builder: (_) =>
-  //                           OtpScreen(verificationId: verificationId),
-  //                     ),
-  //                   );
-  //                 },
-  //                 onFailed: (error) {
-  //                   /// FIX 2: Use main context, NOT dialog context
-  //                   ScaffoldMessenger.of(context).showSnackBar(
-  //                     SnackBar(
-  //                       content: Text(error.message ?? "Phone Auth Failed"),
-  //                     ),
-  //                   );
-  //                 },
-  //               );
-  //             },
-  //             child: const Text("Send OTP"),
-  //           ),
-  //         ],
-  //       );
-  //     },
-  //   );
-  // }
 
   @override
   Widget build(BuildContext context) {

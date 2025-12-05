@@ -57,7 +57,7 @@ class OrderSummaryScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Success icon
+
                 Container(
                   width: 80,
                   height: 80,
@@ -72,7 +72,7 @@ class OrderSummaryScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 20),
-                // Success message
+ 
                 const Text(
                   "Order Placed Successfully!",
                   style: TextStyle(
@@ -92,15 +92,12 @@ class OrderSummaryScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),
-                // OK button
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
                       Navigator.of(dialogContext).pop();
-                      // Clear cart
                       cartProvider.clearCart();
-                      // Navigate back to home
                       Navigator.of(context).pop();
                     },
                     style: ElevatedButton.styleFrom(
@@ -157,7 +154,6 @@ class OrderSummaryScreen extends StatelessWidget {
           );
         }
 
-        // Get currency from first dish
         final currency = selectedDishes.isNotEmpty ? selectedDishes[0].currency : "";
 
         return Scaffold(
@@ -186,12 +182,11 @@ class OrderSummaryScreen extends StatelessWidget {
                       ),
                       child: Column(
                         children: [
-                          // Order count banner
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             decoration: const BoxDecoration(
-                              color: Color(0xFF1B5E20), // Dark green
+                              color: Color(0xFF1B5E20), 
                               borderRadius: BorderRadius.only(
                                 topLeft: Radius.circular(12),
                                 topRight: Radius.circular(12),
@@ -208,7 +203,6 @@ class OrderSummaryScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          // Dish items
                           ListView.separated(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
@@ -228,7 +222,6 @@ class OrderSummaryScreen extends StatelessWidget {
                                 child: Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    // Veg/Non-veg indicator
                                     Container(
                                       width: 12,
                                       height: 12,
@@ -238,12 +231,10 @@ class OrderSummaryScreen extends StatelessWidget {
                                         shape: BoxShape.circle,
                                       ),
                                     ),
-                                    // Dish details
                                     Expanded(
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          // Dish name
                                           Text(
                                             dish.name,
                                             style: const TextStyle(
@@ -252,7 +243,6 @@ class OrderSummaryScreen extends StatelessWidget {
                                             ),
                                           ),
                                           const SizedBox(height: 4),
-                                          // Price
                                           Text(
                                             "$currency ${dish.price}",
                                             style: const TextStyle(
@@ -261,7 +251,6 @@ class OrderSummaryScreen extends StatelessWidget {
                                             ),
                                           ),
                                           const SizedBox(height: 2),
-                                          // Calories
                                           Text(
                                             "${dish.calories} calories",
                                             style: const TextStyle(
@@ -272,14 +261,12 @@ class OrderSummaryScreen extends StatelessWidget {
                                         ],
                                       ),
                                     ),
-                                    // Quantity selector and price
                                     Column(
                                       crossAxisAlignment: CrossAxisAlignment.end,
                                       children: [
-                                        // Quantity selector
                                         Container(
                                           decoration: BoxDecoration(
-                                            color: const Color(0xFF1B5E20), // Dark green
+                                            color: const Color(0xFF1B5E20),
                                             borderRadius: BorderRadius.circular(20),
                                           ),
                                           child: Row(
@@ -325,7 +312,6 @@ class OrderSummaryScreen extends StatelessWidget {
                                           ),
                                         ),
                                         const SizedBox(height: 8),
-                                        // Item total price
                                         Text(
                                           "$currency ${itemTotal.toStringAsFixed(2)}",
                                           style: const TextStyle(
@@ -340,7 +326,6 @@ class OrderSummaryScreen extends StatelessWidget {
                               );
                             },
                           ),
-                          // Total amount
                           Padding(
                             padding: const EdgeInsets.all(16),
                             child: Row(
@@ -358,7 +343,7 @@ class OrderSummaryScreen extends StatelessWidget {
                                   style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF1B5E20), // Dark green
+                                    color: Color(0xFF1B5E20), 
                                   ),
                                 ),
                               ],
@@ -370,7 +355,6 @@ class OrderSummaryScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              // Place Order button
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
@@ -379,7 +363,7 @@ class OrderSummaryScreen extends StatelessWidget {
                     _showOrderSuccessDialog(context);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF1B5E20), // Dark green
+                    backgroundColor: const Color(0xFF1B5E20), 
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
