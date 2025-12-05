@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "526343343290",
+    "project_id": "inttask-40866",
+    "storage_bucket": "inttask-40866.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:526343343290:android:ceaf7771f278ac6b000683",
+        "android_client_info": {
+          "package_name": "com.example.interview_task"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxcHaviKyx0Zd8ZIFwR-OUuUCNvk-zFVc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
